@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7f5">
+<title>Học Java OOP từng bước</title>
+<style>
+:root{--ink:#202a26;--muted:#5b6962;--green:#04aa6d;--green-dark:#078553;--green-soft:#e8f7ef;--border:#dce5df;--paper:#fff;--bg:#f5f7f5;--code:#14231d;--code-text:#e6f2eb;--yellow:#fff7d6;--blue:#eaf3ff;--shadow:0 12px 32px #173b2910}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+.topbar{height:58px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}.brand{font-weight:800;color:var(--green-dark);font-size:1.1rem}.brand span{color:var(--ink)}.topnote{font-size:.86rem;color:var(--muted)}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1440px;margin:auto}.side{height:calc(100vh - 58px);position:sticky;top:58px;overflow:auto;background:#fff;border-right:1px solid var(--border);padding:20px 14px}.side h2{font-size:.9rem;margin:0 10px 12px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}.search{width:100%;padding:10px 11px;border:1px solid #cbd8cf;border-radius:9px;margin-bottom:12px;font:inherit}.nav a{display:block;color:#304039;text-decoration:none;padding:8px 10px;border-radius:7px;font-size:.91rem}.nav a:hover,.nav a.active{background:var(--green-soft);color:var(--green-dark);font-weight:700}.nav .group{margin-top:12px;font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:#89958e;padding:8px 10px 3px}
+main{min-width:0;padding:34px clamp(18px,4vw,58px) 70px}.hero{background:linear-gradient(120deg,#e9f7ef,#f8fcf9);padding:30px clamp(20px,4vw,42px);border:1px solid #d6ebdc;border-radius:16px;margin-bottom:22px}.eyebrow{color:var(--green-dark);font-size:.78rem;text-transform:uppercase;font-weight:800;letter-spacing:.1em}.hero h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.12;letter-spacing:-.04em;margin:8px 0 10px}.hero p{max-width:750px;color:#48574e;margin:0}.hero .hint{margin-top:16px;font-size:.92rem}
+.lesson{background:var(--paper);border:1px solid var(--border);border-radius:15px;padding:clamp(20px,3.4vw,36px);margin:22px 0;box-shadow:var(--shadow)}.lesson h2{font-size:1.7rem;line-height:1.25;letter-spacing:-.025em;margin:0 0 12px}.lesson h3{font-size:1.14rem;margin:25px 0 8px}.lesson p{margin:8px 0}.tag{display:inline-block;background:var(--green-soft);color:var(--green-dark);border-radius:99px;font-size:.75rem;font-weight:800;padding:3px 9px;margin-bottom:10px}.callout{border-left:5px solid var(--green);background:#f1faf5;padding:13px 16px;border-radius:5px;margin:14px 0}.callout.warn{border-color:#e0ad27;background:var(--yellow)}.callout.blue{border-color:#4a85d9;background:var(--blue)}
+.steps{counter-reset:step;list-style:none;padding:0;display:grid;gap:9px}.steps li{counter-increment:step;position:relative;padding:10px 12px 10px 48px;background:#f7f9f7;border:1px solid #edf1ed;border-radius:9px}.steps li:before{content:counter(step);position:absolute;left:12px;top:10px;width:25px;height:25px;border-radius:50%;background:var(--green);color:#fff;text-align:center;line-height:25px;font-weight:800;font-size:.85rem}
+.codebox{position:relative;background:var(--code);color:var(--code-text);border-radius:11px;margin:12px 0 8px;overflow:hidden}.codebox pre{margin:0;padding:19px 20px;overflow:auto;font:14px/1.6 Consolas,"Courier New",monospace;tab-size:4}.copy{position:absolute;right:9px;top:8px;border:1px solid #557065;background:#20372d;color:#e8f5ec;padding:5px 9px;border-radius:6px;cursor:pointer;font-size:.78rem}.copy:hover{background:#315543}.caption{font-size:.82rem;color:var(--muted);margin:4px 0 12px}.explain{border-collapse:collapse;width:100%;margin:12px 0 8px;font-size:.92rem}.explain th,.explain td{border:1px solid var(--border);padding:9px 11px;text-align:left;vertical-align:top}.explain th{background:#f0f5f1}.explain code,.inline{font: .93em Consolas,"Courier New",monospace;background:#eef3ef;padding:1px 4px;border-radius:4px}.try{border:1px solid #efd88a;background:#fffdf4;border-radius:11px;padding:15px 17px;margin:15px 0}.try strong{color:#755812}.check{display:flex;align-items:center;gap:9px;margin:10px 0;font-size:.94rem}.check input{accent-color:var(--green);width:17px;height:17px}.answer{display:none;margin:9px 0 0;padding:10px 12px;background:#f0faf4;border-radius:8px}.answer.show{display:block}.showbtn{border:0;border-radius:7px;background:#f4e8b5;padding:7px 11px;cursor:pointer;font-weight:700}.footer{color:var(--muted);text-align:center;font-size:.85rem;padding:20px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{height:auto;position:relative;top:0;border-right:0;border-bottom:1px solid var(--border);padding:12px 16px}.side h2{margin-top:4px}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px}.nav .group{grid-column:1/-1}.side .search{margin-bottom:8px}.topnote{display:none}main{padding:19px 14px 50px}.lesson{margin:14px 0}.lesson h2{font-size:1.45rem}}
+@media(max-width:480px){.nav{grid-template-columns:1fr 1fr}.nav a{font-size:.82rem;padding:7px}.topbar{padding:0 14px}.hero{padding:23px 18px}.explain{font-size:.83rem}.explain th,.explain td{padding:7px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="brand">Java học từng bước <span>· OOP & luyện thi</span></div><a class="topnote" href="./">Quay lại trắc nghiệm ↗</a></div>
+<div class="layout">
+<aside class="side"><h2>Mục lục bài học</h2><input class="search" id="search" type="search" placeholder="Tìm chủ đề..." aria-label="Tìm bài học"><nav class="nav" id="nav">
+<div class="group">Nền tảng</div><a href="#start">Cách bắt đầu viết bài</a><a href="#oop">1 · OOP & Java</a><a href="#java">2 · Thêm về Java</a><a href="#inheritance">3 · Kế thừa & đa hình</a><a href="#abstract">4 · Abstract, interface, generic</a>
+<div class="group">Làm việc với dữ liệu</div><a href="#collections">5.1 · Cấu trúc dữ liệu</a><a href="#exceptions">5.2 · Ngoại lệ & I/O</a>
+<div class="group">Thiết kế & chất lượng</div><a href="#patterns1">6.1 · Mẫu thiết kế</a><a href="#patterns2">6.2 · Mẫu thiết kế tiếp</a><a href="#threads">7 · Đa luồng</a><a href="#testing">8.1 · Kiểm thử</a><a href="#refactor">8.2 · Tái cấu trúc</a><a href="#deploy">9 · Tích hợp & triển khai</a>
+</nav></aside>
+<main>
+<section class="hero"><div class="eyebrow">Bộ hướng dẫn ôn thi</div><h1>Hiểu đề rồi mới viết code</h1><p>Mỗi bài đi theo một nhịp: hiểu ý tưởng, chia yêu cầu thành các phần, xem ví dụ, đọc lý do đặt code ở đó, rồi tự luyện. Không cần học thuộc toàn bộ chương trình — hãy tập dựng đúng khung.</p><p class="hint"><b>Cách dùng:</b> chọn bài ở mục lục. Tự nghĩ trước khi mở phần “Tự kiểm tra”. Các ví dụ dùng Java cơ bản; phần code chính có thể chép vào IDE để học theo.</p></section>
+
+<section class="lesson" id="start"><span class="tag">Trước khi code</span><h2>Cách bắt đầu một bài lập trình</h2><p>Khi đọc đề, đừng vội gõ cả chương trình. Gạch dưới <b>danh từ</b> (dữ liệu/đối tượng) và <b>động từ</b> (hành động), rồi quyết định code nào thuộc lớp nghiệp vụ và code nào chỉ để chạy thử.</p><ol class="steps"><li><b>Đọc yêu cầu đầu vào, đầu ra và điều kiện.</b> Tìm những từ như “phải”, “không được”, “nếu... thì...”.</li><li><b>Liệt kê trạng thái.</b> Tài khoản ngân hàng có số tài khoản, chủ tài khoản, số dư.</li><li><b>Liệt kê hành vi.</b> Tài khoản có thể nạp, rút và cho xem số dư.</li><li><b>Dựng lớp trước.</b> Fields, constructor, methods.</li><li><b>Viết main sau.</b> Tạo object, gọi method, in kết quả để thử các trường hợp.</li></ol><div class="callout"><b>Quy tắc nhớ nhanh:</b> lớp chứa cách đối tượng hoạt động; <code>main</code> thường đóng vai người sử dụng lớp để chạy thử.</div></section>
+
+<section class="lesson" id="oop"><span class="tag">1 · Hệ sinh thái Java & tư duy hướng đối tượng</span><h2>Lớp, đối tượng và đóng gói qua BankAccount</h2><h3>Lý thuyết dễ hiểu</h3><p><b>Lớp</b> là bản thiết kế. <b>Object</b> là một tài khoản cụ thể được tạo từ bản thiết kế. Fields giữ trạng thái; methods thực hiện hành động. Đóng gói nghĩa là bảo vệ trạng thái và chỉ cho thay đổi qua các hành động hợp lệ.</p><h3>Phân tích yêu cầu trước khi viết</h3><table class="explain"><tr><th>Yêu cầu trong đề</th><th>Đặt ở đâu?</th><th>Vì sao?</th></tr><tr><td>Số tài khoản, chủ, số dư</td><td>Fields trong <code>BankAccount</code></td><td>Đó là dữ liệu mỗi tài khoản cần giữ.</td></tr><tr><td>Số dư không sửa trực tiếp từ ngoài</td><td><code>private balance</code></td><td>Để mọi thay đổi đi qua nạp/rút có kiểm tra.</td></tr><tr><td>Số dư mặc định hoặc số dư truyền vào</td><td>Constructors</td><td>Constructor tạo trạng thái ban đầu hợp lệ.</td></tr><tr><td>Nạp, rút, xem số dư</td><td>Methods public</td><td>Đây là các hành động mà code bên ngoài được yêu cầu.</td></tr><tr><td>Tạo tài khoản và thử hành vi</td><td><code>main</code> trong file khác</td><td><code>main</code> điều khiển chương trình; lớp nghiệp vụ không cần tự tạo chính nó.</td></tr></table>
+<h3>Ví dụ áp dụng · BankAccount.java</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>public class BankAccount {
+    private final String accountNumber;
+    private final String ownerName;
+    private double balance;
+
+    public BankAccount(String accountNumber, String ownerName) {
+        this(accountNumber, ownerName, 0);
+    }
+
+    public BankAccount(String accountNumber, String ownerName, double balance) {
+        this.accountNumber = accountNumber;
+        this.ownerName = ownerName;
+        if (balance &lt; 0) {
+            System.out.println("So du khong hop le; dat ve 0");
+            this.balance = 0;
+        } else {
+            this.balance = balance;
+        }
+    }
+
+    public void deposit(double amount) {
+        if (amount &lt;= 0) {
+            System.out.println("So tien nap khong hop le");
+            return;
+        }
+        this.balance += amount;
+    }
+
+    public boolean withdraw(double amount) {
+        if (amount &lt;= 0 || amount &gt; this.balance) {
+            System.out.println("So tien rut khong hop le");
+            return false;
+        }
+        this.balance -= amount;
+        return true;
+    }
+
+    public double getBalance() {
+        return this.balance;
+    }
+}</code></pre></div><p class="caption">Lưu phần này thành BankAccount.java. Vì lớp public tên BankAccount, tên file cần khớp.</p>
+<h3>Chạy thử · Main.java</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>public class Main {
+    public static void main(String[] args) {
+        BankAccount account = new BankAccount("A001", "An");
+
+        account.deposit(200);
+        boolean success = account.withdraw(50);
+
+        System.out.println("Rut thanh cong: " + success);
+        System.out.println("So du: " + account.getBalance());
+    }
+}</code></pre></div>
+<h3>Đọc cách chương trình chạy</h3><ol class="steps"><li><code>new BankAccount("A001", "An")</code> gọi constructor hai tham số.</li><li>Constructor đó gọi constructor ba tham số bằng <code>this(...)</code>; số dư ban đầu là 0.</li><li><code>deposit(200)</code> kiểm tra số tiền, rồi cộng vào balance.</li><li><code>withdraw(50)</code> kiểm tra điều kiện, trừ số dư và trả <code>true</code>.</li><li><code>getBalance()</code> cho đọc số dư mà không cho sửa trực tiếp.</li></ol><div class="callout warn"><b>Lỗi dễ mắc:</b> khi balance truyền vào âm, phải gán <code>this.balance = 0</code>, không gán lại giá trị âm. Cũng đừng tạo tài khoản bên trong constructor; constructor chỉ khởi tạo object đang được tạo.</div><div class="try"><strong>Tự luyện từ homework:</strong> thêm test rút 0, rút số âm, rút quá số dư và rút đúng bằng số dư. Ghi số dư trước/sau từng lần gọi.</div></section>
+
+<section class="lesson" id="java"><span class="tag">2 · Thêm về Java</span><h2>this, overload và static</h2><h3>Lý thuyết dễ hiểu</h3><p><code>this</code> chỉ object hiện tại. Overload là nhiều method/constructor cùng tên nhưng nhận tham số khác nhau. <code>static</code> thuộc về lớp, còn field bình thường thuộc từng object.</p><h3>Ví dụ · GCD tiện ích tĩnh</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>public class NumberTools {
+    public static int gcd(int a, int b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b != 0) {
+            int remainder = a % b;
+            a = b;
+            b = remainder;
+        }
+        return a;
+    }
+}</code></pre></div><table class="explain"><tr><th>Đoạn</th><th>Ý nghĩa</th></tr><tr><td><code>static</code></td><td>Có thể gọi bằng <code>NumberTools.gcd(...)</code>, không cần tạo NumberTools object.</td></tr><tr><td><code>a % b</code></td><td>Phần dư dùng trong thuật toán Euclid.</td></tr><tr><td><code>while (b != 0)</code></td><td>Lặp cho đến khi phần dư bằng 0; lúc đó a là GCD.</td></tr></table><p>Với static/instance: thuế chung của cửa hàng có thể là <code>static taxRate</code>; tên và giá của mỗi sản phẩm là instance fields.</p><div class="try"><strong>Tự luyện từ homework:</strong> hoàn thiện <code>isPrime(int n)</code>. Bắt đầu bằng trường hợp <code>n &lt; 2</code>, sau đó thử ước từ 2 đến căn bậc hai của n. Thử 0, 1, 2, 9, 17.</div></section>
+
+<section class="lesson" id="inheritance"><span class="tag">3 · Thừa kế và đa hình</span><h2>Dùng cùng một lời gọi cho nhiều loại object</h2><h3>Lý thuyết dễ hiểu</h3><p>Kế thừa dùng khi quan hệ thật sự là “là một”. Đa hình cho phép giữ các object lớp con trong biến/list kiểu cha rồi gọi hành vi override mà không cần tự kiểm tra từng loại.</p><h3>Ví dụ · tính lương theo loại nhân viên</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>abstract class Employee {
+    private final String name;
+    Employee(String name) { this.name = name; }
+    public String getName() { return name; }
+    public abstract double calculateSalary();
+}
+
+class MonthlyEmployee extends Employee {
+    private final double monthlySalary;
+    MonthlyEmployee(String name, double monthlySalary) {
+        super(name);
+        this.monthlySalary = monthlySalary;
+    }
+    @Override
+    public double calculateSalary() { return monthlySalary; }
+}
+
+class HourlyEmployee extends Employee {
+    private final double hours;
+    private final double hourlyRate;
+    HourlyEmployee(String name, double hours, double hourlyRate) {
+        super(name);
+        this.hours = hours;
+        this.hourlyRate = hourlyRate;
+    }
+    @Override
+    public double calculateSalary() { return hours * hourlyRate; }
+}
+
+class PayrollDemo {
+    public static void main(String[] args) {
+        Employee[] team = {
+            new MonthlyEmployee("An", 1200),
+            new HourlyEmployee("Bình", 80, 12)
+        };
+        for (Employee employee : team) {
+            System.out.println(employee.getName() + ": "
+                    + employee.calculateSalary());
+        }
+    }
+}</code></pre></div><p class="caption">Có thể lưu dưới tên PayrollDemo.java: chỉ PayrollDemo cần public; các lớp hỗ trợ ở đây không khai báo public.</p><h3>Vì sao dùng cấu trúc này?</h3><ul><li><code>Employee</code> giữ phần chung và bắt lớp con cài cách tính lương.</li><li><code>super(name)</code> gọi constructor lớp cha.</li><li><code>@Override</code> báo rằng lớp con thay cách tính method của cha.</li><li>Vòng lặp chỉ biết kiểu Employee; Java chọn method theo object thật.</li></ul><div class="try"><strong>Tự luyện từ homework:</strong> thêm CommissionEmployee (lương cơ bản + phần trăm doanh thu) vào mảng mà không sửa vòng lặp tính lương.</div></section>
+
+<section class="lesson" id="abstract"><span class="tag">4 · Lớp trừu tượng, giao diện, generic</span><h2>Hợp đồng hành vi và kiểu dữ liệu có thể tái dùng</h2><h3>Lý thuyết dễ hiểu</h3><p><b>Abstract class</b> là nền tảng chung có thể chứa dữ liệu và code dùng chung. <b>Interface</b> là hợp đồng về hành vi. <b>Generic</b> cho phép viết cấu trúc dùng nhiều kiểu mà vẫn kiểm tra được kiểu khi biên dịch.</p><h3>Ví dụ · Box&lt;T&gt;</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>class Box&lt;T&gt; {
+    private final T value;
+
+    public Box(T value) {
+        this.value = value;
+    }
+
+    public T getValue() {
+        return value;
+    }
+}
+
+class BoxDemo {
+    public static void main(String[] args) {
+        Box&lt;String&gt; label = new Box&lt;&gt;("Java");
+        Box&lt;Integer&gt; count = new Box&lt;&gt;(12);
+        System.out.println(label.getValue().toUpperCase());
+        System.out.println(count.getValue() + 1);
+    }
+}</code></pre></div><table class="explain"><tr><th>Phần</th><th>Giải thích</th></tr><tr><td><code>&lt;T&gt;</code></td><td>T là chỗ giữ chỗ cho kiểu sẽ được chọn khi tạo Box.</td></tr><tr><td><code>Box&lt;String&gt;</code></td><td>Box này chỉ giữ String; không cần ép kiểu khi đọc.</td></tr><tr><td><code>private final T value</code></td><td>Giá trị được đóng gói và không bị gán lại sau constructor.</td></tr></table><div class="try"><strong>Tự luyện từ homework:</strong> viết <code>Pair&lt;A, B&gt;</code> có hai field, constructor và getter. Tạo Pair chứa String và Integer.</div></section>
+
+<section class="lesson" id="collections"><span class="tag">5.1 · Cấu trúc dữ liệu trong Java</span><h2>Chọn đúng collection theo việc cần làm</h2><h3>Lý thuyết dễ hiểu</h3><ul><li><code>List</code>: giữ thứ tự, cho phép trùng.</li><li><code>Set</code>: không cho phần tử trùng.</li><li><code>Map</code>: tra giá trị theo key.</li><li><code>Queue</code>: xử lý theo hàng đợi, thường là vào trước ra trước.</li></ul><h3>Ví dụ · đếm từ bằng Map</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>import java.util.HashMap;
+import java.util.Map;
+
+public class WordCounter {
+    public static Map&lt;String, Integer&gt; countWords(String[] words) {
+        Map&lt;String, Integer&gt; counts = new HashMap&lt;&gt;();
+        for (String word : words) {
+            String key = word.toLowerCase();
+            counts.put(key, counts.getOrDefault(key, 0) + 1);
+        }
+        return counts;
+    }
+
+    public static void main(String[] args) {
+        String[] words = {"Java", "oop", "java"};
+        System.out.println(countWords(words));
+    }
+}</code></pre></div><p>Ta chọn Map vì mỗi từ là key, số lần gặp là value. <code>getOrDefault(key, 0)</code> trả 0 nếu từ chưa có; sau đó tăng thêm 1.</p><div class="try"><strong>Tự luyện từ homework:</strong> viết <code>secondLargest(int[] arr)</code> trong O(n), không sort. Duyệt mảng một lần và giữ hai giá trị lớn nhất khác nhau. Nếu không tồn tại số lớn thứ hai, trả -1 như đề yêu cầu.</div></section>
+
+<section class="lesson" id="exceptions"><span class="tag">5.2 · Xử lý ngoại lệ và I/O</span><h2>Báo lỗi đúng chỗ và luôn đóng tài nguyên</h2><h3>Lý thuyết dễ hiểu</h3><p>Exception báo rằng thao tác không thực hiện được bình thường. Dùng <code>try</code> cho thao tác có thể lỗi, <code>catch</code> để xử lý lỗi dự kiến. <code>try-with-resources</code> tự đóng file/stream khi rời khối.</p><h3>Ví dụ · đọc file văn bản UTF-8 (Java 11 trở lên)</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+public class ReadText {
+    public static void main(String[] args) {
+        Path file = Path.of("notes.txt");
+        try (var reader = Files.newBufferedReader(
+                file, StandardCharsets.UTF_8)) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+        } catch (IOException e) {
+            System.out.println("Khong doc duoc file: " + e.getMessage());
+        }
+    }
+}</code></pre></div><p class="caption">Tài nguyên reader nằm trong ngoặc của try nên tự được đóng, kể cả khi đang đọc mà gặp lỗi.</p><div class="try"><strong>Tự luyện từ homework:</strong> sửa ví dụ để sao chép nội dung từ file nguồn sang file đích. Xử lý trường hợp file nguồn không tồn tại và dùng UTF-8.</div></section>
+
+<section class="lesson" id="patterns1"><span class="tag">6.1 · Mẫu thiết kế</span><h2>Strategy: thay cách làm mà không sửa nơi gọi</h2><h3>Lý thuyết dễ hiểu</h3><p>Khi có nhiều cách làm cùng một việc (ví dụ nhiều chính sách giảm giá), thay vì để một method phình to với nhiều nhánh <code>if</code>, ta đưa mỗi cách làm vào một lớp riêng cùng interface.</p><h3>Ví dụ · chính sách giảm giá</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>interface DiscountPolicy {
+    double apply(double price);
+}
+
+class NoDiscount implements DiscountPolicy {
+    public double apply(double price) { return price; }
+}
+
+class TenPercentOff implements DiscountPolicy {
+    public double apply(double price) { return price * 0.90; }
+}
+
+class Checkout {
+    public double total(double price, DiscountPolicy policy) {
+        return policy.apply(price);
+    }
+}
+
+class ShopDemo {
+    public static void main(String[] args) {
+        Checkout checkout = new Checkout();
+        DiscountPolicy policy = new TenPercentOff();
+        System.out.println(checkout.total(100, policy));
+    }
+}</code></pre></div><p>Checkout chỉ cần biết hợp đồng <code>DiscountPolicy</code>. Muốn đổi chính sách, truyền object khác vào mà không viết lại Checkout.</p><div class="try"><strong>Tự luyện từ homework:</strong> tạo các kênh thông báo Email và SMS theo một interface chung. Viết đoạn chọn kênh và gửi nội dung.</div></section>
+
+<section class="lesson" id="patterns2"><span class="tag">6.2 · Mẫu thiết kế tiếp</span><h2>Nhận ra pattern qua hình dạng của bài toán</h2><h3>Lý thuyết dễ hiểu</h3><ul><li><b>Composite:</b> có cấu trúc cây; node đơn và node nhóm dùng cùng thao tác (ví dụ file và thư mục).</li><li><b>Decorator:</b> bọc object để thêm hành vi mà vẫn giữ cùng interface.</li><li><b>Adapter:</b> chuyển giao diện một lớp có sẵn sang giao diện mà phần còn lại cần.</li><li><b>MVC:</b> View trình bày, Controller nhận tương tác, Model giữ dữ liệu/nghiệp vụ.</li></ul><h3>Ví dụ áp dụng · Composite cho file và folder</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>import java.util.ArrayList;
+import java.util.List;
+
+interface FileSystemItem {
+    long size();
+}
+
+class FileItem implements FileSystemItem {
+    private final long bytes;
+    FileItem(long bytes) { this.bytes = bytes; }
+    public long size() { return bytes; }
+}
+
+class Folder implements FileSystemItem {
+    private final List&lt;FileSystemItem&gt; children = new ArrayList&lt;&gt;();
+    public void add(FileSystemItem item) { children.add(item); }
+    public long size() {
+        long total = 0;
+        for (FileSystemItem child : children) total += child.size();
+        return total;
+    }
+}
+
+class FileDemo {
+    public static void main(String[] args) {
+        Folder folder = new Folder();
+        folder.add(new FileItem(120));
+        folder.add(new FileItem(80));
+        System.out.println(folder.size()); // 200
+    }
+}</code></pre></div><p>Đoạn gọi chỉ làm việc với <code>FileSystemItem</code>. File trả kích thước của chính nó; Folder cộng kích thước các con. Cả object đơn và nhóm đều trả lời cùng một lời gọi <code>size()</code>.</p><h3>Cách quyết định</h3><div class="callout blue">Hỏi “điều gì đang thay đổi?”. Nếu thay đổi là thuật toán → Strategy. Nếu muốn thêm chức năng bằng cách bọc → Decorator. Nếu cần làm hai interface không khớp nói chuyện được → Adapter. Nếu có cây object → Composite.</div><div class="try"><strong>Tự luyện từ homework:</strong> mở rộng ví dụ để folder có thể chứa một folder khác. Tính tổng kích thước của cả cây.</div></section>
+
+<section class="lesson" id="threads"><span class="tag">7 · Đa luồng</span><h2>Chạy tác vụ nền và bảo vệ dữ liệu dùng chung</h2><h3>Lý thuyết dễ hiểu</h3><p>Thread giúp nhiều tác vụ tiến triển cùng thời gian. Khi hai thread cùng sửa một biến, có thể xảy ra race condition. <code>synchronized</code> hoặc lock bảo vệ vùng tới hạn; <code>volatile</code> chỉ giúp các thread nhìn thấy giá trị mới, không làm phép cộng thành nguyên tử.</p><h3>Ví dụ ý tưởng · ExecutorService và Future</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+
+public class ParallelDemo {
+    public static void main(String[] args) throws Exception {
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Callable&lt;Integer&gt; taskA = () -&gt; sum(1, 100);
+            Callable&lt;Integer&gt; taskB = () -&gt; sum(101, 200);
+            Future&lt;Integer&gt; a = pool.submit(taskA);
+            Future&lt;Integer&gt; b = pool.submit(taskB);
+            int total = a.get() + b.get();
+            System.out.println(total);
+        } finally {
+            pool.shutdown();
+        }
+    }
+
+    static int sum(int from, int to) {
+        int result = 0;
+        for (int i = from; i &lt;= to; i++) result += i;
+        return result;
+    }
+}</code></pre></div><p><code>Callable</code> mô tả tác vụ trả kết quả. <code>submit</code> chạy tác vụ trong pool. <code>Future.get()</code> lấy kết quả và chờ nếu tác vụ chưa xong. <code>shutdown()</code> ngừng nhận việc mới.</p><div class="try"><strong>Tự luyện từ homework:</strong> tạo nhiều luồng tăng cùng một counter. Đầu tiên quan sát kết quả thiếu; sau đó bảo vệ phép tăng bằng synchronized hoặc AtomicInteger.</div></section>
+
+<section class="lesson" id="testing"><span class="tag">8.1 · Kiểm thử</span><h2>Viết test để chứng minh hành vi mong đợi</h2><h3>Lý thuyết dễ hiểu</h3><p>Unit test kiểm tra một hành vi nhỏ. Sắp xếp test theo <b>Arrange → Act → Assert</b>: chuẩn bị object, gọi method, so kết quả thực tế với kết quả mong đợi.</p><h3>Ví dụ · JUnit cho rút tiền</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
+
+class BankAccountTest {
+    @Test
+    void withdrawValidAmountReducesBalance() {
+        // Arrange
+        BankAccount account = new BankAccount("A1", "An", 100);
+
+        // Act
+        boolean success = account.withdraw(30);
+
+        // Assert
+        assertTrue(success);
+        assertEquals(70, account.getBalance());
+    }
+
+    @Test
+    void withdrawMoreThanBalanceFails() {
+        BankAccount account = new BankAccount("A1", "An", 100);
+        boolean success = account.withdraw(150);
+        assertFalse(success);
+        assertEquals(100, account.getBalance());
+    }
+}</code></pre></div><p class="caption">Đoạn này nằm trong test source set của dự án Maven/Gradle; test không đặt chung file với lớp chính trong dự án chuẩn.</p><div class="try"><strong>Tự luyện từ homework:</strong> thêm test cho rút tiền âm, rút đúng toàn bộ số dư và nạp số tiền bằng 0. Mỗi test nên kiểm tra một hành vi rõ ràng.</div></section>
+
+<section class="lesson" id="refactor"><span class="tag">8.2 · Tái cấu trúc mã nguồn</span><h2>Làm code dễ đọc hơn mà giữ nguyên kết quả</h2><h3>Lý thuyết dễ hiểu</h3><p>Refactor là cải thiện cách tổ chức bên trong mà không đổi hành vi nhìn thấy từ bên ngoài. Làm từng bước nhỏ và chạy test sau mỗi bước để phát hiện lỗi sớm.</p><h3>Ví dụ · Extract Method</h3><p><b>Trước:</b> điều kiện trộn lẫn trong method dài.</p><div class="codebox"><button class="copy">Sao chép</button><pre><code>double total(double price, boolean member) {
+    if (member) return price * 0.9;
+    return price;
+}</code></pre></div><p><b>Sau:</b> đặt tên cho quy tắc và tách riêng phần tính.</p><div class="codebox"><button class="copy">Sao chép</button><pre><code>double total(double price, boolean member) {
+    return applyMemberDiscount(price, member);
+}
+
+private double applyMemberDiscount(double price, boolean member) {
+    return member ? price * 0.9 : price;
+}</code></pre></div><p>Với ví dụ nhỏ này tên mới giúp nêu mục đích. Với code thật, hãy tạo test trước, rồi chỉ tách hàm khi nó làm cấu trúc rõ hơn.</p><div class="try"><strong>Tự luyện từ homework:</strong> tìm một method dài hoặc nhiều trách nhiệm; tách một phần thành method mới, chạy test trước/sau và xác nhận đầu ra không đổi.</div></section>
+
+<section class="lesson" id="deploy"><span class="tag">9 · Tích hợp và triển khai</span><h2>Từ source code đến chương trình có thể chạy</h2><h3>Lý thuyết dễ hiểu</h3><ul><li><b>Maven</b> mô tả dependency và các bước build trong <code>pom.xml</code>.</li><li><b>Build</b> biên dịch code và đóng gói; <b>test</b> kiểm tra hành vi.</li><li><b>CI</b> tự chạy build/test khi có thay đổi trên repository.</li><li><b>Deploy</b> đưa sản phẩm tới nơi người dùng có thể chạy hoặc truy cập.</li></ul><h3>Cấu trúc thường gặp</h3><div class="codebox"><pre><code>my-project/
+├─ pom.xml                 # cấu hình Maven và dependency
+├─ src/main/java/          # mã nguồn ứng dụng
+├─ src/test/java/          # mã kiểm thử
+└─ target/                 # kết quả build (Maven tự tạo)</code></pre></div><p>Ta tách code ứng dụng và test để Maven biết phần nào cần đóng gói, phần nào chỉ chạy khi kiểm thử.</p><h3>Quy trình đọc pipeline đỏ</h3><ol class="steps"><li>Mở job thất bại và tìm step đầu tiên bị đỏ.</li><li>Đọc phần log quanh lỗi đầu tiên; phân biệt lỗi compile, test, dependency hay cấu hình.</li><li>Tái hiện hoặc hiểu chính xác lỗi trước khi sửa.</li><li>Sửa nguyên nhân, chạy lại build/test.</li><li>Đẩy thay đổi và xác nhận pipeline xanh.</li></ol><div class="callout">Mệnh lệnh Maven thường gặp: <code>mvn test</code> chạy test; <code>mvn package</code> chạy các bước build cần thiết và đóng gói artifact. Pipeline CI thường tự chạy các bước này khi có thay đổi.</div><div class="try"><strong>Tự luyện từ homework:</strong> lấy một pipeline lỗi trong bài “The broken pipeline”. Ghi file/step bị lỗi, trích log, giải thích nguyên nhân, sửa, rồi xác nhận kết quả xanh.</div></section>
+
+<section class="lesson"><span class="tag">Tự kiểm tra tổng kết</span><h2>Trước khi chuyển sang đề tiếp theo</h2><label class="check"><input type="checkbox">Mình biết từ đề bài tìm ra fields, constructor và methods.</label><label class="check"><input type="checkbox">Mình phân biệt được object tạo trong main và trạng thái khởi tạo trong constructor.</label><label class="check"><input type="checkbox">Mình biết tự viết một test cho trường hợp đúng và một trường hợp biên.</label><label class="check"><input type="checkbox">Khi không biết bắt đầu, mình có thể viết pseudocode trước rồi chuyển từng dòng thành Java.</label><div class="callout warn"><b>Nếu bị bí:</b> hãy viết tên lớp, field và chữ ký method trước. Sau đó viết một method tại một thời điểm. Không cần nghĩ ra toàn bộ chương trình trong đầu cùng lúc.</div></section>
+<div class="footer">Tài liệu học độc lập · dùng được trên máy tính và điện thoại · không cần kết nối Internet</div>
+</main></div>
+<script>
+document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{const code=button.parentElement.querySelector('code').innerText;try{await navigator.clipboard.writeText(code);button.textContent='Đã chép!';setTimeout(()=>button.textContent='Sao chép',1200)}catch{button.textContent='Không chép được';setTimeout(()=>button.textContent='Sao chép',1500)}}));
+document.querySelectorAll('.try').forEach(box=>{const content=box.innerHTML;const answer=document.createElement('div');answer.className='answer';answer.textContent='Gợi ý: hãy viết lại yêu cầu thành 2–4 bước tiếng Việt trước. Từ mỗi bước xác định dữ liệu cần đọc, điều kiện cần kiểm tra, và kết quả cần trả về. Khi xong, đối chiếu với phần kiến thức ở bài này.';const btn=document.createElement('button');btn.className='showbtn';btn.textContent='Hiện gợi ý';btn.addEventListener('click',()=>{answer.classList.toggle('show');btn.textContent=answer.classList.contains('show')?'Ẩn gợi ý':'Hiện gợi ý'});box.appendChild(btn);box.appendChild(answer)});
+const search=document.getElementById('search');search.addEventListener('input',()=>{const term=search.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.nav a').forEach(a=>{const target=document.querySelector(a.getAttribute('href'));const match=(a.textContent+' '+(target?.innerText||'')).toLocaleLowerCase('vi').includes(term);a.style.display=match?'block':'none'})});
+const sections=[...document.querySelectorAll('main section[id]')];const links=[...document.querySelectorAll('.nav a[href^="#"]')];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-10% 0px -75% 0px'});sections.forEach(s=>observer.observe(s));
+</script>
+</body></html>

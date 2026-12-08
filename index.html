@@ -1,138 +1,171 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f7f8fc">
-  <title>Java OOP Quiz — Luyện tập theo chủ đề</title>
-  <style>
-    :root{--ink:#18243a;--muted:#68758c;--blue:#2563eb;--blue-dark:#194bb8;--line:#e1e6ef;--panel:#fff;--bg:#f5f7fb;--green:#16834a;--green-bg:#eaf8f0;--red:#c33b46;--red-bg:#fff0f1;--shadow:0 16px 42px rgba(24,36,58,.08)}
-    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.55}
-    .top{background:linear-gradient(120deg,#eff5ff,#fbfcff 65%);border-bottom:1px solid var(--line)}
-    .wrap{width:min(980px,calc(100% - 32px));margin:auto}
-    header{padding:34px 0 24px} .eyebrow{color:var(--blue);font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
-    h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em;line-height:1.1;margin:9px 0 10px}
-    .intro{max-width:650px;color:var(--muted);margin:0;font-size:1.05rem}
-    main{padding:26px 0 52px}.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-bottom:18px}
-    label{display:block;font-size:.84rem;font-weight:700;margin-bottom:6px}.selectbox{flex:1 1 290px;max-width:500px}
-    select{width:100%;height:44px;border:1px solid #ccd5e3;background:#fff;border-radius:10px;padding:0 12px;color:var(--ink);font:inherit}
-    button{font:inherit;cursor:pointer}.subtle{color:var(--muted);font-size:.87rem}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(20px,4vw,34px)}
-    .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;color:var(--muted);font-size:.88rem}
-    .pill{background:#eef4ff;color:#214eaa;padding:5px 10px;border-radius:999px;font-weight:700;font-size:.78rem}
-    .progress{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden;margin:0 0 25px}.bar{height:100%;width:0;background:linear-gradient(90deg,#4b83f3,#2d63d6);transition:width .25s}
-    .question{font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:720;line-height:1.42;margin:0 0 20px;white-space:pre-line}
-    .answers{display:grid;gap:10px}.option{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;transition:.15s;background:#fff}
-    .option:hover{border-color:#9ab5f5;background:#f8faff}.option input{margin-top:5px;accent-color:var(--blue)}.option span{flex:1}
-    .option.selected{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,.11)}
-    .option.correct{border-color:#82c59e;background:var(--green-bg)}.option.wrong{border-color:#e6a0a5;background:var(--red-bg)}
-    .feedback{margin-top:17px;padding:14px 16px;border-radius:12px;display:none}.feedback.show{display:block}.feedback.good{background:var(--green-bg);color:#12683b}.feedback.bad{background:var(--red-bg);color:#9f2833}.feedback strong{display:block;margin-bottom:4px}
-    .actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px;align-items:center}.btn{border:0;border-radius:10px;padding:11px 17px;font-weight:700}.primary{background:var(--blue);color:white}.primary:hover{background:var(--blue-dark)}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#eef1f6;color:#33415a}.secondary:hover{background:#e2e7f0}
-    .result{text-align:center;padding:30px 10px}.result h2{font-size:2rem;margin:0 0 5px}.score{font-size:3.2rem;letter-spacing:-.05em;font-weight:800;color:var(--blue);margin:16px 0}.result p{color:var(--muted)}
-    .hidden{display:none!important}.foot{padding-top:14px;text-align:center;color:var(--muted);font-size:.82rem}
-    @media(max-width:560px){header{padding-top:25px}.meta{align-items:flex-start;flex-direction:column}.actions{align-items:stretch}.actions button{flex:1}.actions .subtle{display:none}}
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7f5">
+<title>Ôn thi cuối kỳ Java · Lý thuyết và trắc nghiệm</title>
+<style>
+:root{--ink:#202a26;--muted:#5b6962;--green:#04aa6d;--green-dark:#087c50;--green-soft:#e8f7ef;--border:#dce5df;--paper:#fff;--bg:#f5f7f5;--code:#14231d;--code-text:#e6f2eb;--yellow:#fff7d6;--blue:#eaf3ff;--red:#ad3540;--red-bg:#fff0f1;--ok:#156a3e;--ok-bg:#eaf8f0;--shadow:0 12px 32px #173b2910}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
+.topbar{height:58px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}.brand{font-weight:800;color:var(--green-dark);font-size:1.08rem}.brand span{color:var(--ink);font-weight:600}.toplink{color:#34443a;text-decoration:none;font-size:.9rem}.toplink:hover{color:var(--green-dark);text-decoration:underline}
+.layout{display:grid;grid-template-columns:275px minmax(0,1fr);max-width:1450px;margin:auto}.side{height:calc(100vh - 58px);position:sticky;top:58px;overflow:auto;background:#fff;border-right:1px solid var(--border);padding:19px 14px}.side h2{font-size:.85rem;margin:0 10px 12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.search{width:100%;padding:10px 11px;border:1px solid #cbd8cf;border-radius:9px;margin-bottom:12px;font:inherit}.nav a{display:block;color:#304039;text-decoration:none;padding:8px 10px;border-radius:7px;font-size:.9rem}.nav a:hover,.nav a.active{background:var(--green-soft);color:var(--green-dark);font-weight:700}.progressbox{margin:16px 8px 8px;color:var(--muted);font-size:.82rem}.progressline{height:6px;background:#e9efeb;border-radius:9px;margin-top:5px;overflow:hidden}.progressfill{height:100%;background:var(--green);width:0;transition:width .2s}
+main{min-width:0;padding:31px clamp(16px,4vw,58px) 70px}.hero{background:linear-gradient(120deg,#e9f7ef,#f8fcf9);padding:clamp(22px,4vw,36px);border:1px solid #d6ebdc;border-radius:16px;margin-bottom:22px}.eyebrow{color:var(--green-dark);font-size:.78rem;text-transform:uppercase;font-weight:800;letter-spacing:.1em}.hero h1{font-size:clamp(2rem,4vw,3.05rem);line-height:1.12;letter-spacing:-.04em;margin:8px 0 10px}.hero p{max-width:780px;color:#48574e;margin:0}.hero .tip{margin-top:15px;font-size:.92rem}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.jump{display:inline-block;background:var(--green);color:#fff;text-decoration:none;border-radius:8px;padding:9px 13px;font-weight:750}.jump.secondary{background:#fff;color:var(--green-dark);border:1px solid #b8d9c6}
+.unit{background:var(--paper);border:1px solid var(--border);border-radius:15px;padding:clamp(19px,3.5vw,35px);margin:22px 0;box-shadow:var(--shadow)}.unit h2{font-size:1.7rem;line-height:1.25;letter-spacing:-.025em;margin:0 0 12px}.unit h3{font-size:1.13rem;margin:23px 0 8px}.unit p{margin:8px 0}.tag{display:inline-block;background:var(--green-soft);color:var(--green-dark);border-radius:99px;font-size:.74rem;font-weight:800;padding:3px 9px;margin-bottom:9px}.callout{border-left:5px solid var(--green);background:#f1faf5;padding:12px 15px;border-radius:5px;margin:14px 0}.callout.warn{border-color:#dfa91c;background:var(--yellow)}.callout.blue{border-color:#4a85d9;background:var(--blue)}
+.codebox{position:relative;background:var(--code);color:var(--code-text);border-radius:11px;margin:12px 0 8px;overflow:hidden}.codebox pre{margin:0;padding:18px 19px;overflow:auto;font:13.5px/1.6 Consolas,"Courier New",monospace;tab-size:4}.copy{position:absolute;right:8px;top:8px;border:1px solid #557065;background:#20372d;color:#e8f5ec;padding:5px 9px;border-radius:6px;cursor:pointer;font-size:.77rem}.copy:hover{background:#315543}.caption{font-size:.81rem;color:var(--muted);margin:4px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}.concept{background:#f7f9f7;border:1px solid #e8eee9;border-radius:10px;padding:13px}.concept b{color:#174c35}.concept p{margin:4px 0 0;font-size:.93rem}.steps{counter-reset:step;list-style:none;padding:0;display:grid;gap:8px}.steps li{counter-increment:step;position:relative;padding:9px 12px 9px 46px;background:#f7f9f7;border:1px solid #edf1ed;border-radius:9px}.steps li:before{content:counter(step);position:absolute;left:11px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;text-align:center;line-height:24px;font-weight:800;font-size:.82rem}.inline{font: .93em Consolas,"Courier New",monospace;background:#eef3ef;padding:1px 4px;border-radius:4px}
+.quiz{border:1px solid #cfe5d6;background:#f9fcfa;border-radius:13px;padding:17px;margin-top:20px}.quizhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:11px}.quizhead h3{margin:0;color:#174c35}.score{font-weight:750;font-size:.85rem;color:var(--muted)}.question{padding:13px 0;border-top:1px solid #e0ebe3}.question:first-of-type{border-top:0}.question p{font-weight:700;margin:0 0 9px}.choice{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1px solid #d6e0d9;border-radius:8px;padding:8px 11px;margin:6px 0;cursor:pointer}.choice:hover:not(:disabled){border-color:#80b995;background:#f5fbf7}.choice:disabled{cursor:default;opacity:1}.choice.correct{border-color:#77bd91;background:var(--ok-bg);color:var(--ok);font-weight:700}.choice.wrong{border-color:#e1a1a6;background:var(--red-bg);color:var(--red)}.explanation{display:none;margin:8px 0;padding:9px 11px;border-radius:8px;font-size:.92rem}.explanation.show{display:block}.explanation.ok{background:var(--ok-bg);color:var(--ok)}.explanation.bad{background:var(--red-bg);color:var(--red)}.reset{margin-top:10px;border:0;border-radius:8px;background:#e7eee9;padding:8px 11px;cursor:pointer;font:inherit;font-size:.87rem;font-weight:700}.reset:hover{background:#dbe8df}.end{text-align:center;background:#eef8f1;border-radius:12px;padding:19px;margin-top:20px}.end h2{font-size:1.5rem;margin:0}.end p{color:var(--muted)}.small{font-size:.88rem;color:var(--muted)}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.side{height:auto;position:relative;top:0;border-right:0;border-bottom:1px solid var(--border);padding:12px 15px}.side h2{margin-top:3px}.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.progressbox{margin:9px 8px}.topnote{display:none}main{padding:18px 13px 50px}.unit{margin:14px 0}.unit h2{font-size:1.45rem}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.nav a{font-size:.82rem;padding:7px}.topbar{padding:0 13px}.hero-actions .jump{flex:1;text-align:center}.quiz{padding:13px}.quizhead{align-items:flex-start;flex-direction:column}}
+</style>
 </head>
 <body>
-  <div class="top"><header class="wrap">
-    <div class="eyebrow">Ôn thi · Java & OOP</div>
-    <h1>Kiểm tra kiến thức<br>từng câu một</h1>
-    <p class="intro">Chọn chủ đề, thử trả lời trước rồi xem giải thích. Không tính giờ — cứ làm chậm và hiểu vì sao đáp án đúng.</p>
-  </header></div>
-  <main class="wrap">
-    <div class="toolbar">
-      <div class="selectbox"><label for="topic">Chọn phần muốn luyện</label><select id="topic"></select></div>
-      <div class="subtle" id="count"></div>
-    </div>
-    <section class="card" id="quiz" aria-live="polite">
-      <div class="meta"><span class="pill" id="topicPill"></span><span id="position"></span></div>
-      <div class="progress" aria-label="Tiến độ"><div class="bar" id="bar"></div></div>
-      <h2 class="question" id="question"></h2>
-      <div class="answers" id="answers"></div>
-      <div class="feedback" id="feedback" role="status"></div>
-      <div class="actions">
-        <button class="btn secondary" id="restart">Làm lại phần này</button>
-        <span class="subtle" id="scoreLive"></span>
-        <button class="btn primary" id="action">Kiểm tra đáp án</button>
-      </div>
-    </section>
-    <section class="card result hidden" id="result" aria-live="polite"></section>
-    <p class="foot">Mẹo: nếu sai, đọc giải thích rồi tự nói lại quy tắc bằng lời của bạn trước khi sang câu tiếp.</p>
-  </main>
-  <script>
-    const topics = [
-      {id:'1',name:'1 · Hệ sinh thái Java & tư duy hướng đối tượng',questions:[
-        {q:'Java chạy chương trình theo thứ tự nào?',o:['Mã nguồn .java → bytecode .class → JVM chạy bytecode','Bytecode .class → mã nguồn .java → trình duyệt','JVM biên dịch trực tiếp thành file .docx','Mã nguồn .java chạy trực tiếp mà không qua bước nào'],a:0,e:'javac biên dịch mã nguồn Java thành bytecode trong file .class; JVM thực thi bytecode đó.'},
-        {q:'Một lớp BankAccount có balance. Vì sao thường khai báo balance là private?',o:['Để ngăn mã bên ngoài tự sửa số dư mà bỏ qua quy tắc nạp/rút','Để biến balance thành biến static','Để constructor không thể gán giá trị','Để Java tự kiểm tra số dư không âm'],a:0,e:'private đóng dữ liệu bên trong lớp. Lớp có thể cho phép thay đổi thông qua deposit/withdraw với kiểm tra hợp lệ.'},
-        {q:'Trong Java, khi truyền một biến tham chiếu vào phương thức, điều gì được truyền?',o:['Bản sao của giá trị tham chiếu','Luôn là bản sao sâu của toàn bộ object','Tham chiếu nguyên bản có thể bị thay đổi từ trong phương thức','Toàn bộ heap'],a:0,e:'Java luôn truyền tham trị. Với biến object, giá trị được sao chép là tham chiếu; có thể sửa object qua tham chiếu đó, nhưng gán lại tham số không gán lại biến của caller.'}
-      ]},
-      {id:'2',name:'2 · Thêm về Java',questions:[
-        {q:'Hai phương thức được gọi là overload khi nào?',o:['Cùng tên nhưng danh sách tham số khác nhau','Cùng tên và chỉ khác kiểu trả về','Cùng thân hàm nhưng nằm ở hai file','Một phương thức gọi phương thức kia'],a:0,e:'Overloading cần khác danh sách tham số (số lượng, kiểu hoặc thứ tự). Chỉ đổi kiểu trả về là không đủ.'},
-        {q:'Field static thuộc về ai?',o:['Lớp, được chia sẻ giữa các object của lớp đó','Mỗi object có một bản riêng','Chỉ hàm main','JVM và mọi chương trình'],a:0,e:'static là thành viên cấp lớp. Mọi instance thông thường dùng chung cùng một field static.'},
-        {q:'Bạn nối nhiều mảnh văn bản trong vòng lặp. Lựa chọn nào thường phù hợp hơn String?',o:['StringBuilder','char cố định','Scanner','Object[]'],a:0,e:'String bất biến nên mỗi lần nối có thể tạo chuỗi mới. StringBuilder được thiết kế cho việc ghép chuỗi lặp lại.'}
-      ]},
-      {id:'3',name:'3 · Thừa kế và đa hình',questions:[
-        {q:'Biến kiểu Animal đang giữ một Dog. Nếu Dog override speak(), gọi animal.speak() sẽ gọi phiên bản nào?',o:['Dog.speak(), theo kiểu thực của object lúc chạy','Animal.speak(), luôn theo kiểu biến','Lỗi biên dịch vì kiểu biến là Animal','Ngẫu nhiên một trong hai'],a:0,e:'Override được phân giải động theo kiểu thực của object khi chạy, miễn phương thức truy cập được và được override.'},
-        {q:'Khác biệt chính giữa overload và override là gì?',o:['Overload chọn theo tham số lúc biên dịch; override chọn theo kiểu object lúc chạy','Overload chỉ dùng với static; override chỉ dùng với private','Hai khái niệm giống hệt nhau','Override bắt buộc đổi tên phương thức'],a:0,e:'Overload giải quyết lựa chọn giữa chữ ký khác nhau khi biên dịch. Override thay cách thực hiện phương thức kế thừa và hỗ trợ đa hình động.'},
-        {q:'Trong constructor lớp con, constructor lớp cha được gọi khi nào?',o:['Trước phần thân constructor lớp con','Sau khi constructor lớp con kết thúc','Chỉ khi gọi super ở cuối hàm','Không bao giờ'],a:0,e:'Constructor lớp cha chạy trước phần thân constructor lớp con. Nếu không ghi super(...), Java cố gọi constructor không tham số của cha.'}
-      ]},
-      {id:'4',name:'4 · Lớp trừu tượng, giao diện, generic',questions:[
-        {q:'Điều nào đúng về abstract class?',o:['Không thể tạo instance trực tiếp bằng new','Không thể có field','Không thể có constructor','Bắt buộc mọi method đều abstract'],a:0,e:'Abstract class không thể được khởi tạo trực tiếp, nhưng có thể có field, constructor và method đã cài đặt.'},
-        {q:'Ưu điểm chính của generic Pair<String, Integer> là gì?',o:['Giữ thông tin kiểu và giảm ép kiểu không an toàn','Làm chương trình tự chạy song song','Cho phép một lớp extends nhiều lớp','Tự lưu dữ liệu vào file'],a:0,e:'Generic giúp kiểm tra kiểu lúc biên dịch và làm rõ loại dữ liệu mà cấu trúc đang giữ.'},
-        {q:'Một lớp Java có thể implements bao nhiêu interface?',o:['Nhiều interface','Chỉ một','Tối đa hai','Không thể implements interface'],a:0,e:'Một lớp chỉ extends tối đa một lớp cha, nhưng có thể implements nhiều interface.'}
-      ]},
-      {id:'5.1',name:'5.1 · Cấu trúc dữ liệu trong Java',questions:[
-        {q:'Collection nào phù hợp để lưu danh sách có thứ tự và cho phép phần tử trùng?',o:['List','Set','Map','Tree'],a:0,e:'List giữ thứ tự và cho phép phần tử trùng. ArrayList là một triển khai phổ biến.'},
-        {q:'Muốn đếm số lần xuất hiện của từng từ, cấu trúc nào phù hợp?',o:['Map<String, Integer>','Một biến boolean','StackTraceElement','Thread'],a:0,e:'Map ánh xạ mỗi từ sang số đếm; khi gặp từ, tăng giá trị tương ứng.'},
-        {q:'Đề yêu cầu tìm số lớn thứ hai khác giá trị lớn nhất trong O(n), không sort. Hướng phù hợp nhất?',o:['Duyệt một lượt, giữ largest và secondLargest','Sắp xếp bằng Arrays.sort','So sánh mọi cặp ba lần','Chỉ lấy phần tử cuối mảng'],a:0,e:'Một lần duyệt có thể cập nhật hai giá trị lớn nhất khác nhau, đạt O(n) thời gian và O(1) bộ nhớ phụ.'}
-      ]},
-      {id:'5.2',name:'5.2 · Ngoại lệ và luồng vào-ra',questions:[
-        {q:'Checked exception thường phải được xử lý theo cách nào?',o:['Catch hoặc khai báo throws','Bỏ qua để JVM tự đoán','Đổi tên lớp','Đặt trong if'],a:0,e:'Với checked exception, compiler yêu cầu catch hoặc khai báo throws trong chữ ký phương thức.'},
-        {q:'Vì sao nên dùng try-with-resources khi đọc/ghi file?',o:['Tài nguyên được đóng tự động khi ra khỏi khối try','Nó làm file luôn tồn tại','Nó bỏ qua mọi lỗi I/O','Nó tự mã hóa file'],a:0,e:'try-with-resources tự đóng tài nguyên implements AutoCloseable, kể cả khi có exception.'},
-        {q:'Khi đọc file văn bản, điều gì nên được nêu rõ để tránh lỗi mã hóa?',o:['Charset, ví dụ UTF-8','Màu nền console','Tên biến của stream','Số luồng CPU'],a:0,e:'Nêu rõ charset như UTF-8 để việc chuyển byte sang ký tự có hành vi nhất quán.'}
-      ]},
-      {id:'6.1',name:'6.1 · Mẫu thiết kế',questions:[
-        {q:'Strategy phù hợp khi nào?',o:['Muốn thay thế các thuật toán/hành vi có cùng mục đích lúc chạy','Muốn đảm bảo chỉ có một object','Muốn biểu diễn cây file','Muốn tự đóng file'],a:0,e:'Strategy đóng gói các thuật toán cùng một hợp đồng để có thể chọn hoặc thay thế cách làm.'},
-        {q:'Factory thường giúp gì?',o:['Tập trung quyết định tạo object nào','Tự đồng bộ tất cả luồng','Đo độ phủ test','Thay thế mọi constructor'],a:0,e:'Factory gom logic lựa chọn/khởi tạo sản phẩm để code gọi không phải biết chi tiết tạo từng loại.'},
-        {q:'Một nhược điểm có thể có của Singleton là gì?',o:['Tạo phụ thuộc toàn cục, làm test khó hơn','Không thể có method','Không thể tạo object','Không dùng được trong Java'],a:0,e:'Singleton có thể biến thành trạng thái toàn cục ẩn và khiến test phụ thuộc lẫn nhau.'}
-      ]},
-      {id:'6.2',name:'6.2 · Mẫu thiết kế (tiếp)',questions:[
-        {q:'Composite phù hợp nhất để mô hình hóa gì?',o:['Cấu trúc cây gồm object đơn và nhóm object được xử lý thống nhất','Một biến đếm thread-safe','Một chuỗi bất biến','Một file cấu hình duy nhất'],a:0,e:'Composite cho phép xử lý object lá và object nhóm qua cùng một giao diện, ví dụ file và thư mục.'},
-        {q:'Decorator chủ yếu dùng để làm gì?',o:['Thêm trách nhiệm cho object bằng cách bọc nó','Đổi giao diện không tương thích','Chạy test song song','Tạo duy nhất một instance'],a:0,e:'Decorator bọc một object cùng interface để thêm hành vi mà không sửa lớp gốc.'},
-        {q:'Trong MVC, Controller chủ yếu làm gì?',o:['Nhận tương tác và điều phối Model/View','Chỉ lưu CSS','Chỉ tạo bảng database','Thay JVM'],a:0,e:'Controller xử lý tương tác, kiểm tra dữ liệu phù hợp và điều phối Model cùng View.'}
-      ]},
-      {id:'7',name:'7 · Đa luồng',questions:[
-        {q:'volatile bảo đảm điều gì, nhưng không bảo đảm điều gì?',o:['Thấy được cập nhật giữa luồng; không làm phép ++ thành nguyên tử','Tạo khóa; bảo đảm không có race condition','Lưu biến vào file; ngăn GC','Chạy code nhanh hơn; bảo đảm thứ tự'],a:0,e:'volatile hỗ trợ visibility nhưng không biến chuỗi thao tác đọc-sửa-ghi như count++ thành thao tác nguyên tử.'},
-        {q:'Khi nhiều luồng cùng tăng một counter thường, cần gì để tránh race condition?',o:['Đồng bộ hóa hoặc bộ đếm atomic','Chỉ đổi tên biến','Thêm sleep','Đặt biến thành final'],a:0,e:'Dùng synchronized, Lock hoặc AtomicInteger tùy trường hợp để bảo vệ cập nhật cạnh tranh.'},
-        {q:'ExecutorService hữu ích vì sao?',o:['Quản lý nhóm luồng và thực thi các tác vụ','Tự sửa lỗi cú pháp','Thay thế mọi cấu trúc dữ liệu','Tạo giao diện JavaFX'],a:0,e:'ExecutorService quản lý việc gửi và chạy tác vụ, giúp tránh phải tự tạo một Thread cho mỗi công việc.'}
-      ]},
-      {id:'8.1',name:'8.1 · Kiểm thử',questions:[
-        {q:'Arrange–Act–Assert nghĩa là gì?',o:['Chuẩn bị dữ liệu – gọi hành vi – kiểm tra kết quả','Biên dịch – chạy – xóa','Đọc – ghi – đóng','Tạo lớp – kế thừa – override'],a:0,e:'Đây là cấu trúc phổ biến của một unit test: sắp xếp đầu vào, thực hiện hành động, xác nhận kết quả.'},
-        {q:'Ngoài giá trị thường, test nên bao gồm gì?',o:['Giá trị biên và trường hợp lỗi','Chỉ trường hợp đúng','Chỉ dữ liệu ngẫu nhiên','Chỉ kiểm tra tên method'],a:0,e:'Giá trị biên và trường hợp lỗi thường phát hiện bug như amount=0, số dư không đủ, danh sách rỗng.'},
-        {q:'Một unit test tốt nên chủ yếu kiểm tra điều gì?',o:['Một hành vi nhỏ, rõ ràng và lặp lại được','Toàn bộ hệ thống phụ thuộc mạng','Từng dòng code bằng mọi giá','Thứ tự chạy của các test khác'],a:0,e:'Test tập trung vào hành vi công khai, độc lập và lặp lại được sẽ dễ chẩn đoán khi thất bại.'}
-      ]},
-      {id:'8.2',name:'8.2 · Tái cấu trúc mã nguồn',questions:[
-        {q:'Refactor đúng nghĩa là gì?',o:['Cải thiện cấu trúc bên trong nhưng giữ nguyên hành vi quan sát được','Thêm chức năng mới bất kể test','Viết lại toàn bộ dự án','Xóa hết test cũ'],a:0,e:'Refactor thay đổi thiết kế/cấu trúc bên trong mà không đổi hành vi bên ngoài.'},
-        {q:'Extract Method thường giúp gì?',o:['Tách đoạn xử lý thành method có tên rõ ràng','Tăng số field static','Xóa kiểm tra đầu vào','Chuyển Java thành bytecode'],a:0,e:'Extract Method đặt tên cho một nhóm thao tác, giảm method dài và giúp tái sử dụng/test dễ hơn.'},
-        {q:'Vì sao nên refactor từng bước nhỏ và chạy test thường xuyên?',o:['Dễ phát hiện thay đổi nào làm hỏng hành vi','Để tăng số file','Để compiler bỏ qua lỗi','Để tránh đặt tên biến'],a:0,e:'Thay đổi nhỏ giúp thu hẹp nguyên nhân khi test lỗi và giữ được bằng chứng hành vi không đổi.'}
-      ]},
-      {id:'9',name:'9 · Tích hợp và triển khai',questions:[
-        {q:'Maven thường được dùng để làm gì?',o:['Quản lý dependency và tự động hóa build','Vẽ sơ đồ UML','Chạy giao diện JavaFX','Thay thế Git'],a:0,e:'Maven mô tả dependency, plugin và các bước build trong pom.xml.'},
-        {q:'CI pipeline thường làm gì khi có push hoặc pull request?',o:['Tự build và chạy kiểm tra đã cấu hình','Tự sửa mọi bug','Tự thiết kế giao diện','Xóa lịch sử Git'],a:0,e:'CI tự động chạy các bước như build và test để phản hồi sớm khi thay đổi gây lỗi.'},
-        {q:'Nếu pipeline đỏ, nên bắt đầu điều tra ở đâu?',o:['Bước đầu tiên thất bại và log liên quan','Dòng cuối cùng của file README','Tất cả file cùng lúc','Xóa cache trước mọi việc'],a:0,e:'Job/step fail đầu tiên và log của nó thường chỉ ra nguyên nhân gốc; sau đó tái hiện và sửa từng lỗi.'}
-      ]}
-    ];
-    const select=document.getElementById('topic'), quiz=document.getElementById('quiz'), result=document.getElementById('result');
-    const $=id=>document.getElementById(id); let deck=[], index=0, score=0, chosen=null, checked=false;
-    const allQuestions=()=>topics.flatMap(t=>t.questions.map(q=>({...q,topicId:t.id,topicName:t.name})));
-    function fillTopics(){select.innerHTML='<option value="all">Tất cả chủ đề</option>'+topics.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');}
-    function start(){const id=select.value; deck=id==='all'?allQuestions():topics.find(t=>t.id===id).questions.map(q=>({...q,topicId:id,topicName:topics.find(t=>t.id===id).name})); index=0;score=0;chosen=null;checked=false;quiz.classList.remove('hidden');result.classList.add('hidden');$('count').textContent=`${deck.length} câu`;render();}
-    function render(){if(index>=deck.length){finish();return;} const item=deck[index]; $('topicPill').textContent=select.value==='all'?item.topicName:topics.find(t=>t.id===select.value).name; $('position').textContent=`Câu ${index+1} / ${deck.length}`; $('bar').style.width=`${index/deck.length*100}%`; $('question').textContent=item.q; $('scoreLive').textContent=`Đúng: ${score}`; $('feedback').className='feedback';$('feedback').textContent=''; $('action').textContent='Kiểm tra đáp án';$('action').disabled=true; chosen=null;checked=false;
-      const holder=$('answers');holder.innerHTML='';item.o.forEach((text,i)=>{const label=document.createElement('label');label.className='option';label.innerHTML=`<input type="radio" name="answer" value="${i}"><span>${text}</span>`;label.addEventListener('click',()=>{if(checked)return;chosen=i;holder.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));label.classList.add('selected');$('action').disabled=false;});holder.appendChild(label);});}
-    function check(){if(!checked){if(chosen===null)return;checked=true;const item=deck[index], right=chosen===item.a;if(right)score++;[...$('answers').children].forEach((el,i)=>{el.querySelector('input').disabled=true;if(i===item.a)el.classList.add('correct');else if(i===chosen)el.classList.add('wrong');});const f=$('feedback');f.className=`feedback show ${right?'good':'bad'}`;f.innerHTML=`<strong>${right?'Chính xác!':'Chưa đúng.'}</strong>${item.e}`;$('scoreLive').textContent=`Đúng: ${score}`;$('action').textContent=index===deck.length-1?'Xem kết quả':'Câu tiếp theo';$('bar').style.width=`${(index+1)/deck.length*100}%`;}
-      else {index++;render();}}
-    function finish(){quiz.classList.add('hidden');result.classList.remove('hidden');const pct=Math.round(score/deck.length*100);let line=pct===100?'Xuất sắc — bạn nắm chắc phần này.':pct>=70?'Tốt lắm — xem lại những câu bạn còn phân vân.':pct>=40?'Bạn đã có nền tảng; thử đọc lại giải thích ở câu sai rồi làm lại.':'Không sao — hãy dùng giải thích để ôn từng ý, sau đó thử lại.';result.innerHTML=`<h2>Hoàn thành rồi!</h2><div class="score">${score} / ${deck.length}</div><p>${pct}% trả lời đúng</p><p>${line}</p><button class="btn primary" id="again">Làm lại</button>`;document.getElementById('again').onclick=start;}
-    fillTopics();start();select.addEventListener('change',start);$('action').addEventListener('click',check);$('restart').addEventListener('click',start);
-  </script>
-</body>
-</html>
+<div class="topbar"><div class="brand">Java cuối kỳ <span>· học và tự kiểm tra</span></div><a class="toplink" href="./">Trang chủ</a></div>
+<div class="layout">
+<aside class="side"><h2>Mục lục ôn thi</h2><input class="search" id="search" type="search" placeholder="Tìm chủ đề..." aria-label="Tìm chủ đề"><nav class="nav" id="nav"><a href="#oop">1 · Lập trình hướng đối tượng</a><a href="#exceptions">2 · Exception và I/O</a><a href="#collections">3 · Collections và Generics</a><a href="#threads">4 · Lập trình đa luồng</a><a href="#testing">5 · Kiểm thử phần mềm</a><a href="#design">6 · Thiết kế phần mềm</a></nav><div class="progressbox"><span id="progressText">Đã trả lời 0 / 36 câu</span><div class="progressline"><div class="progressfill" id="progressFill"></div></div></div></aside>
+<main>
+<section class="hero"><div class="eyebrow">Ôn tập theo thông báo của giảng viên</div><h1>Hiểu khái niệm.<br>Đọc được code. Tự tin làm bài.</h1><p>Đề cuối kỳ có trắc nghiệm và tự luận. Trang này gom đúng sáu nhóm kiến thức được thông báo. Mỗi phần bắt đầu bằng lý thuyết ngắn, tiếp theo là ví dụ đọc code và trắc nghiệm có giải thích.</p><p class="tip"><b>Cách học:</b> đọc câu hỏi, tự chọn đáp án rồi mới bấm. Với đoạn code, hãy tự dự đoán kết quả trước khi đọc lời giải thích.</p><div class="hero-actions"><a class="jump" href="#oop">Bắt đầu ôn</a><a class="jump secondary" href="#design">Đến phần thiết kế</a></div></section>
+
+<section class="unit" id="oop"><span class="tag">Phần 1 · Lập trình hướng đối tượng</span><h2>Lớp, object và các kiểu liên kết</h2><h3>1.1 Những khái niệm cần nắm</h3><div class="grid"><div class="concept"><b>Class và object</b><p>Class định nghĩa dữ liệu và hành vi. Object là một thực thể được tạo ra từ class.</p></div><div class="concept"><b>Access modifier</b><p><code>private</code> giới hạn trong class; mặc định (package-private) trong package; <code>protected</code> trong package và lớp con; <code>public</code> cho phép truy cập rộng nhất.</p></div><div class="concept"><b>static và final</b><p><code>static</code> thuộc class, dùng chung; <code>final</code> ngăn gán lại biến. <code>static final</code> thường dùng cho hằng số.</p></div><div class="concept"><b>Constructor</b><p>Khởi tạo trạng thái object; tên giống class, không có kiểu trả về. Constructor có thể overload; <code>this(...)</code> gọi constructor khác và phải đứng đầu.</p></div><div class="concept"><b>Abstract class và interface</b><p>Abstract class có thể giữ trạng thái và code chung. Interface mô tả hợp đồng hành vi; một class có thể implements nhiều interface.</p></div><div class="concept"><b>Upcasting / downcasting</b><p>Upcast lớp con lên lớp cha là an toàn ngầm định. Downcast cần ép kiểu tường minh và chỉ đúng nếu object thật thuộc kiểu đó.</p></div></div>
+<h3>1.2 Overriding và liên kết</h3><p><b>Overriding</b> là lớp con định nghĩa lại method instance của lớp cha với cùng chữ ký. Khi gọi qua tham chiếu kiểu cha, Java chọn phần cài đặt theo object thật: đó là <b>liên kết động</b>. Overloading và truy cập field được quyết định chủ yếu lúc biên dịch: liên kết tĩnh.</p>
+<h3>Ví dụ · upcast, overriding, downcast</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>class Animal {
+    void speak() { System.out.println("Animal sound"); }
+}
+
+class Dog extends Animal {
+    @Override
+    void speak() { System.out.println("Woof"); }
+
+    void fetch() { System.out.println("Fetch!"); }
+}
+
+class Demo {
+    public static void main(String[] args) {
+        Animal pet = new Dog();       // upcasting
+        pet.speak();                  // in Woof: liên kết động
+
+        if (pet instanceof Dog) {    // kiểm tra kiểu object thật
+            Dog dog = (Dog) pet;      // downcasting an toàn ở đây
+            dog.fetch();
+        }
+    }
+}</code></pre></div><p class="caption">Output: <code>Woof</code> rồi <code>Fetch!</code>. Biến pet khai báo là Animal nên chỉ gọi trực tiếp được những method có trong Animal; lời gọi speak vẫn chạy bản Dog do overriding.</p><ol class="steps"><li>Đọc kiểu khai báo bên trái: xác định method nào được phép gọi khi biên dịch.</li><li>Đọc kiểu object bên phải: nếu method bị override, kiểu này quyết định code chạy.</li><li>Trước downcast, dùng <code>instanceof</code> để tránh ClassCastException.</li></ol><div class="callout warn"><b>Bẫy thi:</b> static method không override theo kiểu object; nó bị che (method hiding). Không gọi static method qua object — hãy gọi bằng tên class.</div>
+<div class="quiz" data-quiz="oop"></div></section>
+
+<section class="unit" id="exceptions"><span class="tag">Phần 2 · Exception và I/O</span><h2>Chọn cách xử lý lỗi và loại luồng phù hợp</h2><h3>2.1 Checked và unchecked exception</h3><div class="grid"><div class="concept"><b>Checked</b><p>Compiler yêu cầu xử lý hoặc khai báo bằng <code>throws</code>. Ví dụ: IOException khi file không đọc được.</p></div><div class="concept"><b>Unchecked</b><p>RuntimeException và các lớp con. Thường do dữ liệu/hành vi không hợp lệ; ví dụ IllegalArgumentException, NullPointerException.</p></div></div><p><code>throw</code> ném một exception tại chỗ. <code>throws</code> khai báo method có thể để exception đi tiếp cho bên gọi xử lý.</p><h3>2.2 try-catch và luồng vào-ra</h3><p>Dùng <code>try</code> quanh thao tác có thể lỗi, <code>catch</code> để xử lý loại lỗi phù hợp. <code>try-with-resources</code> tự đóng file/stream.</p><div class="codebox"><button class="copy">Sao chép</button><pre><code>import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+
+class ReadFile {
+    static String readText(Path path) throws IOException {
+        return Files.readString(path); // lỗi I/O được chuyển cho caller
+    }
+
+    public static void main(String[] args) {
+        try {
+            System.out.println(readText(Path.of("notes.txt")));
+        } catch (IOException e) {
+            System.out.println("Khong doc duoc file");
+        }
+    }
+}</code></pre></div><h3>2.3 Chọn byte stream hay character stream?</h3><div class="grid"><div class="concept"><b>Byte: InputStream / OutputStream</b><p>Dùng cho dữ liệu nhị phân: ảnh, âm thanh, PDF, hoặc byte thô.</p></div><div class="concept"><b>Ký tự: Reader / Writer</b><p>Dùng cho văn bản; có thể giải mã byte thành ký tự theo charset như UTF-8.</p></div></div><div class="callout blue">Quy tắc: ảnh → byte stream. Văn bản → character stream/Reader-Writer và chọn charset rõ ràng.</div><div class="quiz" data-quiz="exceptions"></div></section>
+
+<section class="unit" id="collections"><span class="tag">Phần 3 · Collections và Generics</span><h2>Danh sách, ánh xạ, chuỗi và wildcard</h2><h3>3.1 Chọn cấu trúc dữ liệu</h3><div class="grid"><div class="concept"><b>List / ArrayList</b><p>Danh sách có thứ tự, cho phép trùng. List là interface; ArrayList là lớp triển khai thường dùng.</p></div><div class="concept"><b>Map / HashMap</b><p>Lưu cặp key-value; key duy nhất. HashMap tra cứu bằng key và không đảm bảo thứ tự duyệt.</p></div></div><h3>Ví dụ · đếm tần suất bằng HashMap</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>Map&lt;String, Integer&gt; count = new HashMap&lt;&gt;();
+for (String word : words) {
+    count.put(word, count.getOrDefault(word, 0) + 1);
+}</code></pre></div><p>Mỗi từ là key; số lần xuất hiện là value. <code>getOrDefault</code> dùng 0 khi từ chưa có trong map.</p><h3>3.2 String, StringBuffer, Generics</h3><ul><li><code>String</code> bất biến: thao tác tạo nội dung mới thay vì sửa object cũ.</li><li><code>StringBuffer</code> sửa được và các method được đồng bộ hóa; <code>StringBuilder</code> thường dùng khi không cần đồng bộ.</li><li>Generics như <code>List&lt;String&gt;</code> giúp compiler kiểm tra kiểu và giảm ép kiểu thủ công.</li><li><code>&lt;? extends Number&gt;</code> phù hợp khi chủ yếu đọc Number; <code>&lt;? super Integer&gt;</code> phù hợp khi cần thêm Integer (nguyên tắc PECS: Producer Extends, Consumer Super).</li></ul><div class="codebox"><button class="copy">Sao chép</button><pre><code>static double sum(List&lt;? extends Number&gt; values) {
+    double total = 0;
+    for (Number value : values) total += value.doubleValue();
+    return total;
+}</code></pre></div><p>List “sản xuất” ra Number để ta đọc, nên dùng <code>extends</code>. Không thể thêm một Number tùy ý vào list đó vì kiểu thật có thể là List&lt;Integer&gt;.</p><div class="quiz" data-quiz="collections"></div></section>
+
+<section class="unit" id="threads"><span class="tag">Phần 4 · Lập trình đa luồng</span><h2>Dữ liệu dùng chung, race condition và khóa</h2><h3>4.1 Race condition là gì?</h3><p>Nếu nhiều thread cùng đọc-sửa-ghi một dữ liệu, kết quả có thể phụ thuộc vào thứ tự xen kẽ. Ví dụ <code>count++</code> thực chất gồm đọc count, cộng 1, ghi lại; hai thread có thể cùng đọc một giá trị và làm mất một lần tăng.</p><h3>Ví dụ · bảo vệ counter bằng synchronized</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>class SafeCounter {
+    private int count = 0;
+
+    public synchronized void increment() {
+        count++;
+    }
+
+    public synchronized int getCount() {
+        return count;
+    }
+}</code></pre></div><p><code>synchronized</code> tạo vùng tới hạn: cùng lúc chỉ một thread giữ khóa tương ứng được chạy phần thân. Nó cũng giúp thread tiếp theo nhìn thấy cập nhật trước đó. Với synchronized instance method, khóa là object hiện tại (<code>this</code>); static synchronized method khóa đối tượng Class.</p><h3>4.2 Đối tượng khóa và lỗi đồng bộ hóa</h3><ul><li>Dùng cùng một lock cho mọi thao tác bảo vệ cùng dữ liệu.</li><li>Giữ vùng khóa ngắn để giảm chờ đợi.</li><li>Tránh lấy khóa A rồi B ở một thread nhưng B rồi A ở thread khác: có thể deadlock.</li><li><code>volatile</code> giúp visibility của một biến, nhưng không làm <code>count++</code> nguyên tử.</li></ul><div class="callout warn"><b>Phân biệt:</b> synchronized vừa loại trừ lẫn nhau vừa bảo đảm visibility cho vùng được bảo vệ. volatile không thay thế synchronized khi cần bảo vệ một phép cập nhật nhiều bước.</div><div class="quiz" data-quiz="threads"></div></section>
+
+<section class="unit" id="testing"><span class="tag">Phần 5 · Kiểm thử phần mềm</span><h2>Phân lớp dữ liệu và chọn ca kiểm thử</h2><h3>5.1 Phân lớp tương đương</h3><p>Chia đầu vào thành các nhóm mà chương trình dự kiến xử lý giống nhau; chọn đại diện từ mỗi nhóm để giảm số test. Ví dụ điểm hợp lệ từ 0 đến 100: nhóm dưới 0 (không hợp lệ), nhóm 0–100 (hợp lệ), nhóm trên 100 (không hợp lệ).</p><h3>5.2 Phân tích giá trị biên</h3><p>Lỗi thường xuất hiện ngay sát giới hạn. Với miền điểm 0–100, thử quanh hai biên: <code>-1, 0, 1, 99, 100, 101</code>.</p><h3>5.3 Kiểm thử tổ hợp t-way</h3><p>Nếu có nhiều tham số (hệ điều hành, trình duyệt, ngôn ngữ), thử mọi tổ hợp có thể sẽ tốn kém. T-way chọn tập ca sao cho mọi tổ hợp của từng nhóm t tham số đều xuất hiện ít nhất một lần. Pairwise là t=2.</p><div class="callout blue"><b>Phân biệt coverage:</b> statement coverage đo câu lệnh đã chạy; branch coverage đo nhánh quyết định đã chạy; t-way coverage đo mức bao phủ tổ hợp giá trị giữa các yếu tố đầu vào. Một chỉ số cao không tự chứng minh test tốt.</div><h3>Ví dụ · kiểm tra rút tiền</h3><p>Đầu vào amount có lớp tương đương hợp lệ (0 &lt; amount ≤ balance), không hợp lệ (amount ≤ 0), và vượt số dư (amount &gt; balance). Giá trị biên: 0, số nhỏ dương, đúng balance, lớn hơn balance một lượng nhỏ.</p><div class="quiz" data-quiz="testing"></div></section>
+
+<section class="unit" id="design"><span class="tag">Phần 6 · Thiết kế phần mềm</span><h2>Nhận ra thiết kế khó mở rộng và cải tiến có lý do</h2><h3>6.1 Một vài nguyên lý dễ nhận biết</h3><div class="grid"><div class="concept"><b>SRP · một trách nhiệm rõ</b><p>Một lớp nên tập trung vào một nhóm trách nhiệm liên quan. Lớp vừa xử lý đơn hàng, gửi email, vừa ghi file log thường có quá nhiều lý do để đổi.</p></div><div class="concept"><b>OCP · mở rộng, hạn chế sửa code ổn định</b><p>Khi thêm loại hành vi, ưu tiên thêm implementation mới qua interface thay vì sửa nhiều nhánh switch cũ.</p></div><div class="concept"><b>Phụ thuộc vào abstraction</b><p>Code nghiệp vụ làm việc với interface/hợp đồng, không gắn chặt vào một chi tiết triển khai cụ thể.</p></div><div class="concept"><b>Code smell</b><p>Method quá dài, lặp logic, God Class, nhiều nhánh theo loại có thể báo hiệu cần tái cấu trúc.</p></div></div><h3>6.2 Chọn pattern theo vấn đề</h3><ul><li><b>Strategy:</b> thay một thuật toán/chính sách, như nhiều cách tính giảm giá.</li><li><b>Adapter:</b> chuyển API cũ sang giao diện mà code hiện tại cần.</li><li><b>Observer:</b> báo cho nhiều bên đăng ký khi trạng thái thay đổi.</li><li><b>Composite:</b> xử lý object đơn và nhóm object theo cùng interface.</li><li><b>Decorator:</b> bọc object để thêm hành vi mà giữ nguyên interface.</li><li><b>Singleton:</b> một thể hiện dùng chung; cần cẩn thận vì trạng thái toàn cục làm test khó.</li></ul><h3>Ví dụ · thay if/else bằng Strategy</h3><div class="codebox"><button class="copy">Sao chép</button><pre><code>interface DiscountPolicy {
+    double apply(double price);
+}
+
+class NoDiscount implements DiscountPolicy {
+    public double apply(double price) { return price; }
+}
+
+class StudentDiscount implements DiscountPolicy {
+    public double apply(double price) { return price * 0.9; }
+}
+
+class Checkout {
+    double total(double price, DiscountPolicy policy) {
+        return policy.apply(price);
+    }
+}</code></pre></div><p>Checkout không cần biết từng loại khuyến mãi. Thêm policy mới bằng implementation mới. Đây là hướng cải tiến khi mã cũ phình to vì nhiều nhánh tính giá.</p><h3>6.3 Cách giải câu tự luận thiết kế</h3><ol class="steps"><li>Nêu vấn đề cụ thể trong thiết kế hiện tại (ví dụ lớp làm nhiều việc hoặc thêm loại mới phải sửa nhiều nơi).</li><li>Đề xuất nguyên lý/pattern phù hợp và nói vì sao nó giải quyết vấn đề.</li><li>Chỉ rõ lớp/interface nào chịu trách nhiệm gì sau khi cải tiến.</li><li>Nêu trade-off: thêm lớp/độ phức tạp, nhưng giảm phụ thuộc hoặc giúp dễ mở rộng.</li></ol><div class="quiz" data-quiz="design"></div></section>
+
+<section class="unit"><span class="tag">Tự luận · khung làm bài</span><h2>Khi đề yêu cầu đọc, giải thích hoặc sửa code</h2><ol class="steps"><li>Đọc khai báo class, kiểu biến và kiểu object thật.</li><li>Theo thứ tự chạy: constructor cha → constructor con → lệnh trong main → lời gọi method.</li><li>Với mỗi lời gọi method, hỏi: overload quyết định lúc biên dịch hay override quyết định lúc chạy?</li><li>Với lỗi/exception, tìm điều kiện gây lỗi và nơi được catch hoặc khai báo throws.</li><li>Với code đa luồng, tìm dữ liệu dùng chung và xem phép cập nhật có được bảo vệ bởi cùng lock không.</li><li>Khi sửa code, nêu lỗi, sửa tối thiểu, rồi đề xuất test chứng minh sửa đúng.</li></ol><div class="callout">Câu trả lời tự luận dễ theo dõi thường có dạng: <b>kết luận → lý do theo code → kết quả hoặc cách sửa → test kiểm chứng.</b></div><div class="end"><h2>Hoàn thành phần ôn tập</h2><p>Bạn đã đi qua lý thuyết và câu hỏi theo sáu nhóm thầy thông báo. Làm lại câu sai sau khi đọc lời giải thích để kiểm tra mình đã hiểu nguyên lý.</p></div></section>
+</main></div>
+<script>
+const quizzes={
+oop:[
+{q:'Trong `Animal pet = new Dog(); pet.speak();`, Dog override speak(). Bản nào được chạy?',o:['Animal.speak vì kiểu biến là Animal','Dog.speak vì kiểu object thật là Dog','Lỗi biên dịch vì hai kiểu khác nhau','Không thể xác định dù có override'],a:1,e:'Đây là liên kết động: method instance bị override được chọn theo kiểu object thật lúc chạy.'},
+{q:'Một biến `private final int id` được gán trong constructor. Ý nghĩa gần đúng nhất?',o:['id là biến class, mọi object dùng chung','id chỉ truy cập trong class và không gán lại sau khi khởi tạo','id chỉ đọc được trong main','id có thể gán lại ở mọi method'],a:1,e:'private giới hạn truy cập; final cho phép gán một lần (ví dụ trong constructor) rồi không gán lại.'},
+{q:'Method nào có thể được overload?',o:['`int sum(int a, int b)` và `double sum(double a, double b)`','Hai method cùng tên, cùng tham số nhưng khác kiểu trả về','Hai method cùng tên và cùng chữ ký trong cùng class','Constructor và field cùng tên'],a:0,e:'Overload cần danh sách tham số khác nhau; chỉ đổi kiểu trả về không tạo overload.'},
+{q:'Vì sao constructor lớp con thường gọi `super(...)`?',o:['Để khởi tạo phần trạng thái được kế thừa từ lớp cha','Để gọi main của lớp cha','Để ép object thành kiểu cha','Để tạo một object thứ hai'],a:0,e:'Lớp cha phải khởi tạo phần của nó trước khi lớp con hoàn tất khởi tạo.'},
+{q:'`Animal a = new Dog();` là trường hợp nào?',o:['Downcasting','Upcasting','Overloading','Encapsulation'],a:1,e:'Gán object lớp con vào tham chiếu kiểu cha là upcasting; thao tác này an toàn ngầm định.'},
+{q:'Khi nào cần cẩn thận với `(Dog) a`?',o:['Khi object thật có thể không phải Dog; nên kiểm tra instanceof trước','Khi Dog override method','Khi a là biến local','Không bao giờ cần cẩn thận'],a:0,e:'Nếu object thật không phải Dog, downcast gây ClassCastException. instanceof giúp kiểm tra trước.'}
+],
+exceptions:[
+{q:'IOException là checked exception. Method gọi thao tác đọc file phải làm gì?',o:['Catch IOException hoặc khai báo throws IOException','Luôn bỏ qua','Chỉ thêm finally','Đổi IOException thành String'],a:0,e:'Compiler yêu cầu checked exception được xử lý bằng catch hoặc khai báo throws.'},
+{q:'Khác nhau giữa `throw` và `throws` là gì?',o:['throw ném exception tại chỗ; throws khai báo exception trong chữ ký method','throws ném exception tại chỗ; throw khai báo method','Hai từ khóa giống nhau','throw chỉ dùng cho checked exception'],a:0,e:'Ví dụ: `throw new IllegalArgumentException()`; `void read() throws IOException`.'},
+{q:'NullPointerException thường thuộc loại nào?',o:['Checked exception','Unchecked exception','IOException','Error do compiler'],a:1,e:'NullPointerException là RuntimeException nên unchecked; compiler không yêu cầu catch/throws.'},
+{q:'Bạn đọc file ảnh PNG. Nhóm stream nào phù hợp?',o:['InputStream/OutputStream dạng byte','Reader/Writer dạng ký tự','Scanner בלבד','StringBuffer'],a:0,e:'Ảnh là dữ liệu nhị phân; xử lý byte stream, không giải mã nó như văn bản.'},
+{q:'Bạn đọc file văn bản UTF-8. Nên dùng gì?',o:['Reader/Files API với charset UTF-8','Byte stream rồi ép từng byte thành char bất kể charset','ObjectInputStream cho mọi văn bản','Thread'],a:0,e:'Văn bản cần giải mã byte theo charset. Nêu UTF-8 rõ ràng để tránh phụ thuộc cấu hình mặc định.'},
+{q:'Ưu điểm của try-with-resources?',o:['Tự đóng tài nguyên AutoCloseable khi rời khối try','Bảo đảm file không có lỗi','Nuốt mọi exception','Làm code chạy song song'],a:0,e:'Reader, stream, connection... được đóng tự động, cả khi có exception.'}
+],
+collections:[
+{q:'Cần danh sách giữ thứ tự và chấp nhận phần tử trùng. Chọn gì?',o:['List, chẳng hạn ArrayList','HashMap','HashSet','Thread'],a:0,e:'List có thứ tự và cho phép trùng; ArrayList là triển khai phổ biến.'},
+{q:'Trong HashMap, key có đặc điểm nào?',o:['Key là duy nhất; put lại cùng key sẽ thay value cũ','Key luôn trùng được','Value bắt buộc là số','Các key luôn được sắp xếp'],a:0,e:'Mỗi key ánh xạ tới một value; put với key đã có sẽ cập nhật mapping.'},
+{q:'Điều gì đúng về String?',o:['String bất biến; phép nối tạo ra String mới','String sửa nội dung trực tiếp tại chỗ','String luôn thread-safe vì method synchronized','String chỉ chứa một ký tự'],a:0,e:'String immutable. Với ghép nối nhiều lần trong vòng lặp, StringBuilder/StringBuffer phù hợp hơn.'},
+{q:'Điểm khác biệt đáng nhớ của StringBuffer so với StringBuilder?',o:['Các method của StringBuffer được đồng bộ hóa','StringBuffer không thể nối chuỗi','StringBuilder là immutable','StringBuffer lưu key-value'],a:0,e:'StringBuffer đồng bộ hóa method; StringBuilder thường nhanh hơn khi chỉ dùng trong một thread.'},
+{q:'Generics chủ yếu giúp gì?',o:['Ràng buộc kiểu dữ liệu lúc biên dịch và tránh ép kiểu thủ công','Tự làm mọi class thread-safe','Thay thế constructor','Lưu object ra file'],a:0,e:'Ví dụ List<String> bảo đảm phần tử đọc ra là String và compiler phát hiện sai kiểu sớm.'},
+{q:'Bạn muốn đọc Number từ List<Integer> hoặc List<Double>. Chữ ký nào linh hoạt?',o:['List<? extends Number>','List<? super Number>','List<Number> בלבד','List<?> rồi ép kiểu mù'],a:0,e:'? extends Number cho phép nhận danh sách của Number hoặc lớp con, phù hợp khi đọc như Number.'}
+],
+threads:[
+{q:'Vì sao hai thread cùng chạy `count++` có thể làm mất lần tăng?',o:['count++ gồm nhiều bước đọc-sửa-ghi nên các bước có thể xen kẽ','++ luôn chạy song song','int không lưu được số dương','JVM tự bỏ ngẫu nhiên method'],a:0,e:'Hai thread có thể cùng đọc một giá trị rồi cùng ghi cùng kết quả, làm mất một cập nhật.'},
+{q:'synchronized trên cùng một lock chủ yếu đảm bảo điều gì?',o:['Một thread mỗi lúc vào vùng được bảo vệ và visibility phù hợp','Mọi thread chạy cùng tốc độ','Không còn exception nào','Biến tự lưu xuống ổ đĩa'],a:0,e:'Monitor lock tạo mutual exclusion và có quan hệ visibility giữa lần unlock và lần lock tiếp theo.'},
+{q:'Một synchronized instance method khóa đối tượng nào?',o:['Đối tượng hiện tại this','ClassLoader','Mọi object cùng class','Biến trả về'],a:0,e:'Instance synchronized method tương đương đồng bộ trên this. Static synchronized khóa đối tượng Class.'},
+{q:'Điều gì có thể gây deadlock?',o:['Hai thread lấy hai lock theo thứ tự ngược nhau và chờ nhau','Dùng một local variable','Gọi một method static','Dùng ArrayList ở một thread'],a:0,e:'Nếu thread A giữ lock 1 chờ lock 2, còn B giữ lock 2 chờ lock 1, cả hai có thể kẹt.'},
+{q:'volatile có thể thay synchronized cho `count++` không?',o:['Không; volatile không làm phép đọc-sửa-ghi thành nguyên tử','Có, luôn luôn','Có nếu count là int','Có nếu thread chạy nhanh'],a:0,e:'volatile giúp thấy giá trị cập nhật, nhưng count++ vẫn gồm nhiều thao tác; dùng synchronized hoặc AtomicInteger.'},
+{q:'Hai object Counter khác nhau có method synchronized instance. Chúng có dùng cùng lock không?',o:['Không, mỗi object có lock this riêng','Có, mọi synchronized method khóa cùng một lock toàn cục','Chỉ nếu field là private','Không thể gọi song song'],a:0,e:'Mỗi instance có monitor riêng. Nếu cả hai cùng sửa một static/shared resource, cần thiết kế khóa chung phù hợp.'}
+],
+testing:[
+{q:'Với miền điểm hợp lệ 0–100, các lớp tương đương hợp lý là gì?',o:['Dưới 0 không hợp lệ; 0–100 hợp lệ; trên 100 không hợp lệ','Chỉ có điểm 50','Mỗi số là một lớp riêng','Chỉ có lớp số chẵn và lẻ'],a:0,e:'Các nhóm được xử lý tương tự có thể đại diện bằng một vài ca test từ mỗi nhóm.'},
+{q:'Boundary value analysis cho miền 0–100 nên chú ý nhóm nào?',o:['-1, 0, 1 và 99, 100, 101','Chỉ 50','Chỉ số ngẫu nhiên rất lớn','Chỉ các giá trị chẵn'],a:0,e:'Kiểm tra ngay dưới, tại và ngay trên mỗi biên giúp bắt lỗi điều kiện < so với <=.'},
+{q:'Pairwise testing tương ứng t-way testing với t bằng bao nhiêu?',o:['2','1','3','Số lượng test'],a:0,e:'Pairwise đảm bảo mọi cặp giá trị của các yếu tố đầu vào xuất hiện trong ít nhất một ca test.'},
+{q:'Branch coverage khác statement coverage thế nào?',o:['Branch đo các nhánh quyết định; statement đo câu lệnh được chạy','Statement đo nhánh, branch đo dòng trống','Hai chỉ số luôn bằng nhau','Branch coverage đo số lỗi'],a:0,e:'Một test có thể chạy câu lệnh nhưng chưa đi qua cả nhánh true và false của điều kiện.'},
+{q:'T-way testing hữu ích nhất khi nào?',o:['Có nhiều yếu tố cấu hình và toàn bộ tổ hợp quá nhiều','Chỉ có một input duy nhất','Muốn thay unit test bằng coverage','Chỉ kiểm tra tốc độ CPU'],a:0,e:'T-way giảm số ca so với thử toàn bộ tổ hợp nhưng vẫn phủ các tổ hợp nhỏ giữa tham số.'},
+{q:'Coverage 100% có chứng minh chương trình không có lỗi không?',o:['Không; coverage đo đường đi đã chạy, không chứng minh assertion đúng hay yêu cầu đủ','Có, chắc chắn không còn lỗi','Có nếu dùng JUnit','Chỉ không chứng minh lỗi giao diện'],a:0,e:'Coverage là chỉ số hữu ích để tìm phần chưa được chạy, nhưng test vẫn có thể thiếu kỳ vọng hoặc thiếu tình huống.'}
+],
+design:[
+{q:'Một class vừa tính hóa đơn, gửi email, vừa ghi log thì vấn đề dễ gặp là gì?',o:['Quá nhiều trách nhiệm; thay đổi một việc có thể ảnh hưởng việc khác','Quá ít trách nhiệm','Không thể tạo object','Tự động gây deadlock'],a:0,e:'Đây là dấu hiệu vi phạm Single Responsibility Principle/God Class; nên tách trách nhiệm có lý do thay đổi riêng.'},
+{q:'Open-Closed Principle hướng tới điều gì?',o:['Mở để mở rộng hành vi, hạn chế sửa code ổn định','Mở mọi field public','Đóng chương trình trước khi test','Không cho tạo class mới'],a:0,e:'Thường dùng abstraction/polymorphism để thêm loại mới mà giảm sửa nhiều nhánh code hiện có.'},
+{q:'Bạn cần thay nhiều thuật toán tính phí khi chạy. Pattern nào phù hợp?',o:['Strategy','Adapter','Singleton','Composite'],a:0,e:'Strategy đóng gói các thuật toán cùng interface để chọn/thay thế cách tính.'},
+{q:'Thư viện cũ có API khác interface ứng dụng cần. Pattern phù hợp?',o:['Adapter','Observer','Strategy','Singleton'],a:0,e:'Adapter chuyển đổi giao diện để hai phía không tương thích có thể làm việc với nhau.'},
+{q:'Khi trạng thái của một object thay đổi và nhiều bên đăng ký cần được báo, pattern nào phù hợp?',o:['Observer','Adapter','Prototype','Factory'],a:0,e:'Observer cho phép subject thông báo các observer đã đăng ký khi có sự kiện/thay đổi.'},
+{q:'Vì sao lạm dụng Singleton có thể làm bảo trì khó hơn?',o:['Tạo trạng thái toàn cục và phụ thuộc ẩn, khiến test khó cô lập','Không cho gọi method','Luôn làm code chậm hơn 100 lần','Không thể dùng trong Java'],a:0,e:'Singleton có thể làm các phần phụ thuộc trạng thái dùng chung một cách ẩn, gây khó cô lập test và thay thế implementation.'}
+]};
+function renderQuizzes(){document.querySelectorAll('[data-quiz]').forEach(box=>{const key=box.dataset.quiz,items=quizzes[key];let answered=0,correct=0;box.innerHTML=`<div class="quizhead"><h3>Trắc nghiệm nhanh</h3><span class="score" id="score-${key}">Đúng 0 / ${items.length} câu đã trả lời</span></div>`;items.forEach((item,qi)=>{const q=document.createElement('div');q.className='question';const p=document.createElement('p');p.textContent=`${qi+1}. ${item.q}`;q.appendChild(p);const exp=document.createElement('div');exp.className='explanation';item.o.forEach((opt,oi)=>{const b=document.createElement('button');b.className='choice';b.textContent=String.fromCharCode(65+oi)+'. '+opt;b.addEventListener('click',()=>{if(b.dataset.done)return;answered++;const good=oi===item.a;if(good)correct++;[...q.querySelectorAll('.choice')].forEach((c,i)=>{c.disabled=true;c.dataset.done='1';if(i===item.a)c.classList.add('correct');else if(i===oi)c.classList.add('wrong')});exp.className='explanation show '+(good?'ok':'bad');exp.textContent=(good?'Đúng. ':'Chưa đúng. ')+item.e;document.getElementById(`score-${key}`).textContent=`Đúng ${correct} / ${answered} câu đã trả lời`;updateProgress()});q.appendChild(b)});q.appendChild(exp);box.appendChild(q)});const reset=document.createElement('button');reset.className='reset';reset.textContent='Làm lại toàn bộ trắc nghiệm';reset.addEventListener('click',()=>renderQuizzes());box.appendChild(reset)});updateProgress()}
+function updateProgress(){let total=0,done=0;Object.entries(quizzes).forEach(([key,items])=>{total+=items.length;const box=document.querySelector(`[data-quiz="${key}"]`);done+=box.querySelectorAll('.choice:disabled').length/4});document.getElementById('progressText').textContent=`Đã trả lời ${done} / ${total} câu`;document.getElementById('progressFill').style.width=`${done/total*100}%`}
+renderQuizzes();
+document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{const text=button.parentElement.querySelector('code').innerText;try{await navigator.clipboard.writeText(text);button.textContent='Đã chép';setTimeout(()=>button.textContent='Sao chép',1000)}catch{button.textContent='Chọn code để chép';setTimeout(()=>button.textContent='Sao chép',1400)}}));
+const search=document.getElementById('search');search.addEventListener('input',()=>{const term=search.value.trim().toLocaleLowerCase('vi');document.querySelectorAll('.nav a').forEach(a=>{const section=document.querySelector(a.getAttribute('href'));a.style.display=(a.textContent+' '+(section?.innerText||'')).toLocaleLowerCase('vi').includes(term)?'block':'none'})});
+const links=[...document.querySelectorAll('.nav a')];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-10% 0px -78% 0px'});document.querySelectorAll('main section[id]').forEach(s=>observer.observe(s));
+</script>
+</body></html>
